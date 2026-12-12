@@ -7,13 +7,16 @@ on:
 
 jobs:
   build:
-    uses: raf555/actions/.github/workflows/build-ghcr.yaml@v1.7
+    uses: raf555/actions/.github/workflows/build-ghcr.yaml@v1.8
     permissions:
       contents: read
       packages: write
     with:
       image_name: "kbbi-api"
       tag: ${{ github.ref_name }}
+      go_main: ./cmd/kbbi
+      go_assets: view
+      go_minify_assets: true
     secrets: inherit
 
   deploy:
